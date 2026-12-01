@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;600;700;800;900&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Nunito', ui-rounded, system-ui, -apple-system, sans-serif;
+  --font-display: 'Lilita One', 'Nunito', ui-rounded, system-ui, sans-serif;
+
+  --color-ivory: #fbf5e7;
+  --color-ivory-deep: #f2e7cd;
+  --color-paper: #fffdf8;
+  --color-ink: #1f1a2e;
+  --color-ink-soft: #645c72;
+  --color-line: #e6dac0;
+  --color-gold: #f2b705;
+  --color-gold-soft: #fff1c2;
+  /* Surfaces that stay dark in both themes (champion banner, toasts). */
+  --color-night: #1f1a2e;
+  --color-cream: #fbf5e7;
+  /* Solid "pressed wood" edge under tactile pieces. */
+  --color-edge: #1f1a2e;
+  --color-ludo-red: #d7263d;
+  --color-ludo-green: #13a05a;
+  --color-ludo-blue: #2857d9;
+  --color-ludo-yellow: #ffc21a;
+
+  --animate-rise: rise 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.35) both;
+  --animate-bob: bob 2.4s ease-in-out infinite;
+  --animate-hop: hop 0.45s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+  --animate-screen-in: screen-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-grow-up: grow-up 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.08) both;
+  --animate-sheet-up: sheet-up 0.4s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+  --animate-sheet-down: sheet-down 0.26s ease-in both;
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-fade-out: fade-out 0.26s ease-in both;
+  --animate-draw: draw 1.1s cubic-bezier(0.4, 0, 0.2, 1) both;
+  --animate-glint: glint 4.5s ease-in-out infinite;
+  --animate-ring: ring 1.4s ease-out infinite;
+  --animate-toast-in: toast-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    0% { opacity: 0; transform: scale(0.6); }
+    70% { opacity: 1; transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50% { transform: translateY(-4px) rotate(6deg); }
+  }
+  @keyframes hop {
+    0% { transform: translateY(0) scale(1, 1); }
+    30% { transform: translateY(-12px) scale(0.94, 1.06); }
+    60% { transform: translateY(0) scale(1.08, 0.92); }
+    100% { transform: translateY(0) scale(1, 1); }
+  }
+  @keyframes screen-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes grow-up {
+    from { transform: scaleY(0.05); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes sheet-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  @keyframes sheet-down {
+    from { transform: translateY(0); }
+    to { transform: translateY(100%); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes glint {
+    0%, 60% { transform: translateX(-120%) skewX(-20deg); }
+    100% { transform: translateX(320%) skewX(-20deg); }
+  }
+  @keyframes ring {
+    0% { box-shadow: 0 0 0 0 rgb(242 183 5 / 0.55); }
+    100% { box-shadow: 0 0 0 10px rgb(242 183 5 / 0); }
+  }
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-ivory);
+    color-scheme: light;
+  }
+  html[data-theme='dark'] {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    overflow-x: clip;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    background: var(--color-gold-soft);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ludo-blue);
+    outline-offset: 2px;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Chunky board-game piece: ink outline with a solid "pressed wood" edge. */
+  .tile {
+    background-color: var(--color-paper);
+    border: 2px solid var(--color-ink);
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 0 0 var(--edge, var(--color-edge));
+  }
+  .press {
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease,
+      background-color 0.2s ease,
+      opacity 0.2s ease;
+    touch-action: manipulation;
+  }
+  .press:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 0 var(--edge, var(--color-edge));
+  }
+
+  /* Faint Ludo track squares with a safe-square star in every third cell. */
+  .board-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cpath d='M0 0V84M28 0V84M56 0V84M0 0H84M0 28H84M0 56H84' stroke='%231F1A2E' stroke-opacity='.045' stroke-width='1.5'/%3E%3Cpath d='M42 33L44.23 38.93L50.56 39.22L45.61 43.17L47.29 49.28L42 45.8L36.71 49.28L38.39 43.17L33.44 39.22L39.77 38.93Z' fill='%231F1A2E' fill-opacity='.05'/%3E%3C/svg%3E");
+  }
+  [data-theme='dark'] .board-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cpath d='M0 0V84M28 0V84M56 0V84M0 0H84M0 28H84M0 56H84' stroke='%23F2EADB' stroke-opacity='.045' stroke-width='1.5'/%3E%3Cpath d='M42 33L44.23 38.93L50.56 39.22L45.61 43.17L47.29 49.28L42 45.8L36.71 49.28L38.39 43.17L33.44 39.22L39.77 38.93Z' fill='%23F2EADB' fill-opacity='.06'/%3E%3C/svg%3E");
+  }
+
+  /* 3D dice */
+  .dice-scene {
+    width: var(--dice-size);
+    height: var(--dice-size);
+    perspective: calc(var(--dice-size) * 6);
+  }
+  .dice-tilt {
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateX(-24deg) rotateY(32deg);
+  }
+  .dice-cube {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.95s cubic-bezier(0.2, 0.75, 0.2, 1.02);
+  }
+  .dice-face {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 16%;
+    border: 2px solid #1f1a2e;
+    border-radius: 24%;
+    background: radial-gradient(circle at 30% 25%, #ffffff 0%, #fbf5e7 55%, #eadfc4 100%);
+    backface-visibility: hidden;
+  }
+  .dice-face[data-face='1'] { transform: rotateY(0deg) translateZ(calc(var(--dice-size) / 2)); }
+  .dice-face[data-face='6'] { transform: rotateY(180deg) translateZ(calc(var(--dice-size) / 2)); }
+  .dice-face[data-face='3'] { transform: rotateY(90deg) translateZ(calc(var(--dice-size) / 2)); }
+  .dice-face[data-face='4'] { transform: rotateY(-90deg) translateZ(calc(var(--dice-size) / 2)); }
+  .dice-face[data-face='2'] { transform: rotateX(90deg) translateZ(calc(var(--dice-size) / 2)); }
+  .dice-face[data-face='5'] { transform: rotateX(-90deg) translateZ(calc(var(--dice-size) / 2)); }
+  .dice-pip {
+    width: 70%;
+    height: 70%;
+    margin: auto;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #4a4360, #1f1a2e 70%);
+  }
+  .dice-face[data-face='1'] .dice-pip {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 35% 30%, #ff7584, var(--color-ludo-red) 70%);
+  }
+}
+
+/* Player colour tints and readable coloured text, per theme. */
+:root {
+  --tint-red: #fde4e6;
+  --tint-green: #dcf4e6;
+  --tint-blue: #e1e9fd;
+  --tint-yellow: #fff4cc;
+  --text-red: #c21f35;
+  --text-green: #0d8048;
+  --text-blue: #2350cc;
+  --text-yellow: #9a6a00;
+}
+
+/* Dark "night game" board. Unlayered so it overrides Tailwind's theme variables. */
+:root[data-theme='dark'] {
+  --color-ivory: #17141f;
+  --color-ivory-deep: #2b2637;
+  --color-paper: #221e2d;
+  --color-ink: #f2eadb;
+  --color-ink-soft: #aea5bb;
+  --color-line: #3b3547;
+  --color-gold-soft: #4a3a12;
+  --color-night: #0d0b13;
+  --color-cream: #fbf5e7;
+  --color-edge: #000000;
+  --tint-red: #3e1c25;
+  --tint-green: #15372a;
+  --tint-blue: #1d2848;
+  --tint-yellow: #3d3215;
+  --text-red: #ff8a96;
+  --text-green: #63db9c;
+  --text-blue: #98b0ff;
+  --text-yellow: #ffd45c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

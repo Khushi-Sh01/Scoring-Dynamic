@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#FBF5E7"/>
+  <defs>
+    <clipPath id="board"><rect x="96" y="96" width="320" height="320" rx="72"/></clipPath>
+  </defs>
+  <g clip-path="url(#board)">
+    <path d="M96 96H416L256 256Z" fill="#13A05A"/>
+    <path d="M416 96V416L256 256Z" fill="#FFC21A"/>
+    <path d="M416 416H96L256 256Z" fill="#2857D9"/>
+    <path d="M96 416V96L256 256Z" fill="#D7263D"/>
+    <path d="M96 96L416 416M416 96L96 416" stroke="#1F1A2E" stroke-width="12"/>
+  </g>
+  <rect x="96" y="96" width="320" height="320" rx="72" fill="none" stroke="#1F1A2E" stroke-width="20"/>
+  <circle cx="256" cy="256" r="58" fill="#FFFDF8" stroke="#1F1A2E" stroke-width="16"/>
+  <path d="M256 222L264.23 244.67L288.34 245.49L269.31 260.33L275.98 283.51L256 270L236.02 283.51L242.69 260.33L223.66 245.49L247.77 244.67Z" fill="#F2B705" stroke="#1F1A2E" stroke-width="6" stroke-linejoin="round"/>
+</svg>
